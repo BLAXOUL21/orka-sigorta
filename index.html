@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orka Sigorta</title>
+<link rel="canonical" href="https://orkasigorta.com/">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0c2d6b;--cta:#d0121a;--paper:#f4f6fb;--fg:#172033;--muted:#5b677a;--line:#e3e8f2;--ink:#071a40}
+*{box-sizing:border-box}body{margin:0;font-family:Manrope,system-ui,sans-serif;background:var(--paper);color:var(--fg);line-height:1.55}
+a{color:inherit;text-decoration:none}button{cursor:pointer;font:inherit}
+.bar{background:var(--ink);color:#fff;font-size:13px}.wrap{max-width:1100px;margin:0 auto;padding:10px 16px}
+.row{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:5}
+nav a{margin-left:16px;font-weight:700;color:var(--navy);font-size:14px}
+.cta{background:var(--cta);color:#fff;border:0;border-radius:6px;padding:10px 16px;font-weight:700;display:inline-block}
+.hero{background:var(--navy);color:#fff}.hero .row{padding:56px 16px;align-items:stretch}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.12;margin:8px 0}
+.box{background:#fff;color:var(--fg);border-radius:12px;padding:20px}h2{color:var(--navy)}
+input,select,textarea{width:100%;margin-top:4px;border:1px solid var(--line);border-radius:8px;padding:10px;font:inherit}
+.grid{display:grid;gap:14px;margin-top:18px}
+@media(min-width:720px){.grid{grid-template-columns:1fr 1fr}.split{display:grid;grid-template-columns:1fr 1fr;gap:24px}}
+@media(min-width:1000px){.grid{grid-template-columns:1fr 1fr 1fr}}
+.card{text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;overflow:hidden;padding:0;width:100%}
+.card img{width:100%;height:150px;object-fit:cover;display:block}
+.card div{padding:16px}.card h3{margin:0;color:var(--navy)}.card p{color:var(--muted);font-size:14px}.card span{color:var(--cta);font-weight:700;font-size:14px}
+.partners{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0}
+.partners li{list-style:none;border:1px solid var(--line);border-radius:10px;padding:18px;text-align:center;font-weight:700;color:var(--navy);background:var(--paper)}
+.brand{font-weight:800;color:var(--navy);font-size:22px;letter-spacing:.04em}
+footer{background:var(--ink);color:#ddd}.wa{position:fixed;right:16px;bottom:16px}
+#modal{position:fixed;inset:0;background:rgba(12,45,107,.5);display:grid;place-items:center;padding:16px}
+#modal[hidden]{display:none}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap row"><span>Çayyolu, Gold N State No: 38/79, Çankaya, Ankara</span><span><a href="tel:05332811139">0533 281 11 39</a> · <a href="https://wa.me/905332811139">WhatsApp</a> · orkasigorta.com</span></div></div>
+<header><div class="wrap row"><a class="brand" href="#top">ORKA Sigorta</a>
+<nav><a href="#hizmet">Hizmetlerimiz</a><a href="#ortak">Anlaşmalı brokerlar</a><a href="#iletisim">İletişim</a> <a class="cta" href="#teklif">Teklif al</a></nav></div></header>
+<main id="top">
+<section class="hero"><div class="wrap row">
+<div><p style="letter-spacing:.16em;text-transform:uppercase;font-size:12px">orkasigorta.com</p><h1>Orka Sigorta ile tek masadan teklif alın.</h1>
+<p>Trafik, kasko, sağlık, DASK, konut, seyahat, hayat, yangın ve inşaat all risk. Çankaya Çayyolu ofisimizden veya telefondan.</p>
+<p><a class="cta" href="#teklif">Hemen teklif al</a></p></div>
+<aside class="box"><strong>İletişim</strong><p>0533 281 11 39<br>Çayyolu, Gold N State No: 38/79, Çankaya, Ankara<br>info@orkasigorta.com<br>orkasigorta.com</p><a class="cta" style="background:var(--navy)" href="https://wa.me/905332811139">WhatsApp’tan yazın</a></aside>
+</div></section>
+<section id="hizmet"><div class="wrap"><h2>Hizmetlerimiz</h2><input id="q" placeholder="Branş ara" oninput="filterCards()"><div class="grid" id="cards"></div></div></section>
+<section id="ortak" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)"><div class="wrap"><h2>Anlaşmalı brokerlar</h2><ul class="partners"><li>Axa Hayat ve Emeklilik</li><li>Türkiye Hayat ve Emeklilik</li></ul></div></section>
+<section id="iletisim"><div class="wrap split"><div><h2>Bizimle iletişime geçin</h2><p>Telefon: 0533 281 11 39<br>Adres: Çayyolu, Gold N State No: 38/79, Çankaya, Ankara<br>E-posta: info@orkasigorta.com<br>Web: orkasigorta.com</p></div>
+<form id="teklif" class="box" onsubmit="send(event)"><h3>Teklif formu</h3><label>Ad soyad<input required name="name"></label><label>Telefon<input required name="phone"></label><label>Branş<select id="line" name="line"></select></label><label>Not<textarea name="note" rows="3"></textarea></label><button class="cta" type="submit">Teklif iste</button><p id="ok" hidden>Talebiniz bu tarayıcıda saklandı. Gerçek teklif için ofisi arayın.</p></form></div></section>
+</main>
+<footer><div class="wrap row"><strong>Orka Sigorta · orkasigorta.com</strong><span>Çayyolu, Gold N State No: 38/79, Çankaya, Ankara</span></div></footer>
+<a class="wa cta" href="https://wa.me/905332811139">WhatsApp</a>
+<div id="modal" hidden></div>
+<script>
+const S=[
+["Bireysel Emeklilik","Düzenli birikimle emeklilikte ek gelir.","https://images.pexels.com/photos/3943716/pexels-photo-3943716.jpeg?auto=compress&cs=tinysrgb&w=800"],
+["Özel Sağlık Sigortası","Geniş hastane ağı ve isteğe bağlı sağlık güvencesi.","https://images.pexels.com/photos/6129507/pexels-photo-6129507.jpeg?auto=compress&cs=tinysrgb&w=800"],
+["Tamamlayıcı Sağlık Sigortası","Anlaşmalı hastanelerde fark ücreti olmadan.","https://images.pexels.com/photos/247786/pexels-photo-247786.jpeg?auto=compress&cs=tinysrgb&w=800"],
+["Hayat Sigortası","Ailenize toplu teminat bırakır.","https://images.pexels.com/photos/1128318/pexels-photo-1128318.jpeg?auto=compress&cs=tinysrgb&w=800"],
+["Zorunlu Trafik Sigortası","Karşı tarafın maddi ve bedeni zararını karşılar.","https://images.pexels.com/photos/385998/pexels-photo-385998.jpeg?auto=compress&cs=tinysrgb&w=800"],
+["Kasko","Aracınızı çarpma ve çalınmaya karşı güvenceye alır.","https://images.pexels.com/photos/170811/pexels-photo-170811.jpeg?auto=compress&cs=tinysrgb&w=800"],
+["DASK Zorunlu Deprem Sigortası","Depremde bina zararını karşılayan zorunlu poliçe.","https://images.pexels.com/photos/280222/pexels-photo-280222.jpeg?auto=compress&cs=tinysrgb&w=800"],
+["Konut Sigortası","Ev ve eşya; yangın, su, hırsızlık.","https://images.pexels.com/photos/1571460/pexels-photo-1571460.jpeg?auto=compress&cs=tinysrgb&w=800"],
+["Seyahat Sağlık Sigortası","Seyahatte sağlık ve kaza güvencesi.","https://images.pexels.com/photos/1058959/pexels-photo-1058959.jpeg?auto=compress&cs=tinysrgb&w=800"],
+["İnşaat All Risk","Şantiye süresince iş ve üçüncü şahıslar.","https://images.pexels.com/photos/159306/construction-site-build-construction-work-159306.jpeg?auto=compress&cs=tinysrgb&w=800"],
+["Yangın Sigortası","İşyeri veya bina yangın teminatı.","https://images.pexels.com/photos/51951/forest-fire-fire-smoke-conservation-51951.jpeg?auto=compress&cs=tinysrgb&w=800"]
+];
+const cards=document.getElementById("cards"), line=document.getElementById("line");
+S.forEach(([n,b,img])=>{const o=document.createElement("option");o.textContent=n;line.appendChild(o);
+const btn=document.createElement("button");btn.className="card";btn.innerHTML=`<img alt="" src="${img}"><div><h3>${n}</h3><p>${b}</p><span>Detaylı bilgi</span></div>`;
+btn.onclick=()=>{const m=document.getElementById("modal");m.hidden=false;m.innerHTML=`<div class="box"><h3>${n}</h3><p>${b}</p><a class="cta" href="#teklif" onclick="document.getElementById('modal').hidden=true;document.getElementById('line').value='${n}'">Bu branş için teklif al</a></div>`;};
+cards.appendChild(btn);});
+function filterCards(){const q=document.getElementById("q").value.toLocaleLowerCase("tr");[...cards.children].forEach(c=>c.hidden=q&&!c.innerText.toLocaleLowerCase("tr").includes(q));}
+function send(e){e.preventDefault();const f=Object.fromEntries(new FormData(e.target));const all=JSON.parse(localStorage.getItem("orka-quotes")||"[]");all.unshift(f);localStorage.setItem("orka-quotes",JSON.stringify(all.slice(0,20)));document.getElementById("ok").hidden=false;}
+</script>
+</body></html>
